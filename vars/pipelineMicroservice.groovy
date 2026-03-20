@@ -2,6 +2,7 @@ def call(Map config) {
     pipeline {
         agent any
 
+
         stages {
             stage('Build Maven') {
                 when {
@@ -21,6 +22,33 @@ def call(Map config) {
                 steps {
                     // Appel du script vars/buildDocker.groovy
                     buildDocker(config.servicePath, "terraform-studio/${config.serviceName}")
+                }
+            }
+
+            stage('Tag and Push Docker Image') {
+                when {
+                    changeset "${config.servicePath}/**"
+                }
+                steps {
+                    pushDockerImage(config.serviceName, 'v1', config.dockerCredentialsId)
+                }
+            }
+
+            stage('Run Docker Compose Down') {
+                when {
+                    expression { config.runCompose }
+                }
+                steps {
+                    runDockerCompose('down')
+                }
+            }
+
+            stage('Run Docker Compose Up') {
+                when {
+                    expression { config.runCompose }
+                }
+                steps {
+                    runDockerCompose('up')
                 }
             }
         }
