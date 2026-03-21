@@ -39,7 +39,10 @@ def call(Map config) {
                     expression { config.runCompose }
                 }
                 steps {
-                    runDockerCompose('down')
+                    runDockerCompose(
+                        direction: 'down',
+                        dockerComposeFile: config.get('dockerComposeFile', 'docker-compose.yml')
+                    )
                 }
             }
 
@@ -48,7 +51,10 @@ def call(Map config) {
                     expression { config.runCompose }
                 }
                 steps {
-                    runDockerCompose('up')
+                    runDockerCompose(
+                        direction: 'up',
+                        dockerComposeFile: config.get('dockerComposeFile', 'docker-compose.yml')
+                    )
                 }
             }
         }

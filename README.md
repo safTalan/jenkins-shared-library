@@ -54,6 +54,7 @@ Orchestrateur principal du pipeline. Il appelle les autres scripts et gère les 
     - `serviceName` : Le nom du service, utilisé pour nommer l'image Docker.
     - `dockerCredentialsId` : L'ID des credentials pour le registre Docker.
     - `runCompose` : (Optionnel) Un booléen pour exécuter les étapes `docker-compose down` et `up`.
+    - `dockerComposeFile` : (Optionnel) Le chemin vers le fichier `docker-compose.yml`.
 
 ## Exemple d'utilisation dans un `Jenkinsfile`
 
@@ -66,7 +67,7 @@ Pour utiliser cette bibliothèque, configurez-la dans Jenkins. Créez ensuite un
 pipelineMicroservice([
     servicePath: '.',
     serviceName: 'mon-super-service',
-    dockerCredentialsId: 'mes-credentials-docker'
+    dockerCredentialsId: 'safsafDocker'
 ])
 ```
 
@@ -76,10 +77,11 @@ pipelineMicroservice([
 
 // Exécute le build, le push, puis redémarre les services
 pipelineMicroservice([
-    servicePath: '.',
+    servicePath: '/service/path',
     serviceName: 'mon-super-service',
-    dockerCredentialsId: 'mes-credentials-docker',
-    runCompose: true
+    dockerCredentialsId: 'safsafDocker',
+    runCompose: true,
+    dockerComposeFile: './docker-compose.yml'
 ])
 ```
 
